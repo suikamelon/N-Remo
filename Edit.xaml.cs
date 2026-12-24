@@ -4259,6 +4259,14 @@ namespace N_Remo
         public void ShowButtonEditTab() =>
             EditTabControl.SelectedItem = ButtonEditTab;
 
+        internal void ShowNamedTab(string tabKey)
+        {
+            var tab = EditTabControl.Items.OfType<TabItem>().FirstOrDefault(item =>
+                SettingsTabShortcut.GetTabKey(item.Header as string ?? "") == tabKey);
+            if (tab != null)
+                EditTabControl.SelectedItem = tab;
+        }
+
         // ========================================
         // Button名を設定
         // ========================================

@@ -1477,6 +1477,13 @@ namespace N_Remo
                 if (sender is not System.Windows.Controls.Button button)
                     return;
 
+                if (button.Tag is string tabKey)
+                {
+                    e.Handled = true;
+                    OpenEditWindow(tabKey);
+                    return;
+                }
+
                 string buttonName =
                     button.Name;
 
@@ -1627,12 +1634,16 @@ namespace N_Remo
 
             // 実際にドラッグ移動した時だけ位置を保存する。
             // 通常クリックではセンサー値を含むContentを保存対象にしない。
-            if (hasDraggingButtonMoved)
+            string? tabKey = draggingButton.Tag as string;
+            bool wasMoved = hasDraggingButtonMoved;
+            if (wasMoved)
                 SaveButtonSetting(draggingButton.Name);
 
             draggingButton = null;
             hasDraggingButtonMoved = false;
             e.Handled = true;
+            if (!wasMoved && tabKey != null)
+                OpenEditWindow(tabKey);
         }
 
         // ========================================
@@ -1664,7 +1675,9 @@ namespace N_Remo
         // ========================================
         private void EditMenuItem_Click(
     object sender,
-    RoutedEventArgs e)
+    RoutedEventArgs e) => OpenEditWindow();
+
+        private void OpenEditWindow(string? tabKey = null)
         {
             if (editWindow == null)
             {
@@ -1715,7 +1728,14 @@ namespace N_Remo
                 editWindow.Focus();
             }
 
-            editWindow?.ShowButtonEditTab();
+            if (tabKey == null)
+                editWindow?.ShowButtonEditTab();
+            else if (editWindow != null)
+            {
+                editWindow.ShowNamedTab(tabKey);
+                editWindow.Activate();
+                editWindow.Focus();
+            }
         }
 
         private void SensorLogMenuItem_Click(
@@ -2777,7 +2797,7 @@ namespace N_Remo
                 if (button?.Content is DeviceCommandPanel devicePanel)
                     devicePanel.RefreshStatus();
                 else if (button != null)
-                    button.Content = setting.NameContent;
+                    ApplyButtonLabel(button, setting.NameContent);
             }
 
             List<ServerSensorItem> sensors = database.LoadServerSensors();
@@ -2864,7 +2884,7 @@ namespace N_Remo
                 database.Save(setting);
             }
 
-            string template = setting.NameContent ?? "";
+            string template = SettingsTabShortcut.Parse(setting.NameContent).Label;
             if (!template.Contains('@'))
             {
                 button.Content = template;
@@ -3109,13 +3129,14 @@ namespace N_Remo
                 StringComparison.OrdinalIgnoreCase);
             if (isDevicePanel)
             {
+                button.Tag = null;
                 button.Style = TryFindResource("DevicePanelHostStyle") as Style;
                 button.Content = new DeviceCommandPanel(setting);
             }
             else
             {
                 button.Style = TryFindResource("RoundedButtonStyle") as Style;
-                button.Content = setting.NameContent;
+                ApplyButtonLabel(button, setting.NameContent);
             }
             button.Width = setting.Width;
             button.Height = setting.Height;
@@ -3221,10 +3242,17 @@ namespace N_Remo
                     StringComparison.OrdinalIgnoreCase))
                     button.Content = new DeviceCommandPanel(setting);
                 else
-                    button.Content = displayName;
+                    ApplyButtonLabel(button, displayName);
             }
 
             NotifyButtonStateChanged(buttonName);
+        }
+
+        private static void ApplyButtonLabel(System.Windows.Controls.Button button, string? name)
+        {
+            var (label, tabKey) = SettingsTabShortcut.Parse(name);
+            button.Content = label;
+            button.Tag = tabKey;
         }
 
         // ========================================
