@@ -70,6 +70,22 @@ In N-Remo 1.1.2 or later, enter `Button label#Settings tab name` as the label in
 - `Automation#Simple automation` displays “Automation” and opens the **Simple automation** tab.
 - `View logs#センサーログ` displays “View logs” and opens the **Sensor logs** tab.
 
+### Supported settings tab names
+
+| 日本語 | English |
+| --- | --- |
+| 全体設定 | General |
+| Nature Remo設定 | Nature Remo |
+| SwitchBot設定 | SwitchBot |
+| Webhook連携 | Webhook integration |
+| Tuya設定 | Tuya |
+| ボタン編集 | Button editor |
+| サーバーコマンド | Server commands |
+| サーバーセンサー | Server sensors |
+| 簡易オートメーション | Simple automation |
+| センサーログ | Sensor logs |
+| About | About |
+
 ## Webhook Templates
 
 - `WebhookTemplates/Cloudflare`: Cloudflare Workers, Durable Objects, and WebSocket

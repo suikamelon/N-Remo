@@ -70,6 +70,22 @@ N-Remo 1.1.2以降では、「ボタン編集」で表示名に `表示したい
 - `オートメーション#簡易オートメーション` → 「オートメーション」と表示され、「簡易オートメーション」タブが開きます。
 - `ログを見る#Sensor logs` → 「ログを見る」と表示され、「センサーログ」タブが開きます。
 
+### 指定できる設定タブ名
+
+| 日本語 | English |
+| --- | --- |
+| 全体設定 | General |
+| Nature Remo設定 | Nature Remo |
+| SwitchBot設定 | SwitchBot |
+| Webhook連携 | Webhook integration |
+| Tuya設定 | Tuya |
+| ボタン編集 | Button editor |
+| サーバーコマンド | Server commands |
+| サーバーセンサー | Server sensors |
+| 簡易オートメーション | Simple automation |
+| センサーログ | Sensor logs |
+| About | About |
+
 ## Webhookテンプレート
 
 - `WebhookTemplates/Cloudflare`：Cloudflare Workers＋Durable Objects＋WebSocket
