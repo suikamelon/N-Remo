@@ -63,6 +63,13 @@ Right-click the main window, open **Settings**, and configure only the services 
 > [!WARNING]
 > Settings backups contain credentials such as Tokens, Secrets, and passwords. Do not share them with others, and store them in a secure location.
 
+## Open a settings tab from the main window
+
+In N-Remo 1.1.2 or later, enter `Button label#Settings tab name` as the label in **Button editor**. The button shows the text before `#`. Clicking it opens the specified settings tab. You can use either its English or Japanese name regardless of the app's display language.
+
+- `Automation#Simple automation` displays “Automation” and opens the **Simple automation** tab.
+- `View logs#センサーログ` displays “View logs” and opens the **Sensor logs** tab.
+
 ## Webhook Templates
 
 - `WebhookTemplates/Cloudflare`: Cloudflare Workers, Durable Objects, and WebSocket
